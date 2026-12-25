@@ -45,12 +45,13 @@ tha03:['人工髖關節怎麼開？',1,'換髖 THA 手術入路 前開 側開 �
 tha04:['正前開微創人工髖關節置換',1,'換髖 THA DAA 前開 前側入路 微創 髖關節','21dca8'],
 tha05:['人工髖關節置換術後復健時間表',1,'換髖 THA 運動 走路 助行器 髖關節','6a483e'],
 tha06:['人工髖關節術後居家復健',1,'換髖 THA 運動 腳踝 臀部 大腿 髖關節','ff0fec'],
-tha07:['人工髖關節術後怎麼走？',1,'換髖 THA 走路 助行器 手杖 拐杖 樓梯 髖關節','8f8298']};
+tha07:['人工髖關節術後怎麼走？',1,'換髖 THA 走路 助行器 手杖 拐杖 樓梯 髖關節','8f8298'],
+tha08:['如何預防人工髖關節脫臼？',1,'換髖 THA 脫位 姿勢 翹腳 90度 坐椅 上下床 髖關節','47fb8a']};
 // 分類：[代號, 名稱, 單張代號]；同一份可放在多個分類，有單張的分類才會出現
 const G=[
 ['neck','頸椎',[]],['back','腰椎',[]],['shoulder','肩部',[]],['elbow','手肘',[]],['wrist','手腕',[]],['hand','手部',[]],
-['hip','髖部',['hip01','hip02','hip03','hip03r','tha01','tha02','tha03','tha04','tha05','tha06','tha07']],['knee','膝部',['k01','k02','k02r','k02s','k03','k04','k05']],['ankle','腳踝',[]],['foot','足部',[]],
-['joint','人工關節',['k01s','k01t','k01m','k01r','tha01','tha02','tha03','tha04','tha05','tha06','tha07']],['fracture','骨折照護',['hip03','hip03r']],['tumor','骨骼肌肉腫瘤',[]],['bone','骨質疏鬆',[]],['sport','運動傷害',[]],['inject','注射治療',[]],['arthritis','常見關節疾病',[]],['imaging','影像檢查',[]],['senior','高齡骨科',['walk']],['child','兒童骨科',[]]].filter(g=>g[2].length);
+['hip','髖部',['hip01','hip02','hip03','hip03r','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08']],['knee','膝部',['k01','k02','k02r','k02s','k03','k04','k05']],['ankle','腳踝',[]],['foot','足部',[]],
+['joint','人工關節',['k01s','k01t','k01m','k01r','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08']],['fracture','骨折照護',['hip03','hip03r']],['tumor','骨骼肌肉腫瘤',[]],['bone','骨質疏鬆',[]],['sport','運動傷害',[]],['inject','注射治療',[]],['arthritis','常見關節疾病',[]],['imaging','影像檢查',[]],['senior','高齡骨科',['walk']],['child','兒童骨科',[]]].filter(g=>g[2].length);
 const $=i=>document.getElementById(i);let from='',find='';
 const SITE='https://orthodrwcc.github.io/',isSite=location.hostname=='orthodrwcc.github.io';
 // QR code 指向病人網站；#代號 是整份單張，#代號-2 會直接捲到第 2 張
