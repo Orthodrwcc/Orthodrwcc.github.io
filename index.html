@@ -33,17 +33,17 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding
 <dialog id="z" aria-label="放大圖片"><div><img id="zi" alt=""></div><button class="btn" id="zx">關閉</button></dialog>
 <dialog id="q" aria-labelledby="qt"><h2 id="qt" style="margin:0"></h2><p>請用手機相機掃描，觀看衛教圖</p><div id="qb"></div><button class="btn" id="qx">關閉</button></dialog>
 <script>{
-// 單張：代號:[標題, 圖片數, 搜尋用的其他說法]。代號已印在 QR code 上，請勿更改
+// 單張：代號:[標題, 圖片數, 搜尋用的其他說法, 圖檔版本]。換圖時版本會變，手機才不會顯示暫存的舊圖。代號已印在 QR code 上，請勿更改
 const T={
-k01:['膝退化性關節炎',2,'膝蓋痛 退化 玻尿酸'],k02:['半月板撕裂',2,'膝蓋 卡住'],k02r:['半月板後根撕裂',1,'膝蓋'],k02s:['半月板受傷後恢復運動',1,'膝蓋 跑步 爬山 深蹲'],k03:['髕股疼痛症候群（膝蓋前側痛）',2,'跑者膝 上下樓梯'],k04:['髕骨外翻',2,'髕骨外傾 膝蓋骨 脫臼'],k05:['前十字韌帶斷裂',2,'膝蓋 ACL 運動傷害'],
-hip01:['髖退化性關節炎',2,'鼠蹊部痛 退化'],hip02:['股骨頭缺血性壞死',2,'髖關節 類固醇 飲酒'],hip03:['髖部骨折',4,'跌倒 股骨頸 轉子間 手術 骨質疏鬆'],hip03r:['髖部骨折術後復健',3,'運動 助行器 手杖 樓梯'],
-k01s:['人工膝關節置換手術',2,'換膝 TKA 膝蓋'],k01t:['半膝、全膝怎麼選？',1,'單髁 UKA 換膝 膝蓋'],k01m:['人工膝關節能用多久？',1,'換膝 使用年限 材料 膝蓋'],k01r:['換膝術後復健時間表',1,'人工膝關節 運動 膝蓋'],
-walk:['助行器和手杖怎麼用？',1,'拐杖 走路 樓梯'],
-tha01:['人工髖關節置換手術',1,'換髖 THA 全髖 髖關節'],
-tha02:['人工髖關節能用多久？',1,'換髖 THA 使用年限 材料 陶瓷 健保 自費 髖關節'],
-tha03:['人工髖關節怎麼開？',1,'換髖 THA 手術入路 前開 側開 後開 DAA 傷口 髖關節'],
-tha04:['正前開微創人工髖關節置換',1,'換髖 THA DAA 前開 前側入路 微創 髖關節'],
-tha05:['人工髖關節置換術後復健時間表',1,'換髖 THA 運動 走路 助行器 髖關節']};
+k01:['膝退化性關節炎',2,'膝蓋痛 退化 玻尿酸','fe330f'],k02:['半月板撕裂',2,'膝蓋 卡住','8c3f82'],k02r:['半月板後根撕裂',1,'膝蓋','05423b'],k02s:['半月板受傷後恢復運動',1,'膝蓋 跑步 爬山 深蹲','bfdca6'],k03:['髕股疼痛症候群（膝蓋前側痛）',2,'跑者膝 上下樓梯','f3a803'],k04:['髕骨外翻',2,'髕骨外傾 膝蓋骨 脫臼','ffda7f'],k05:['前十字韌帶斷裂',2,'膝蓋 ACL 運動傷害','68f687'],
+hip01:['髖退化性關節炎',2,'鼠蹊部痛 退化','765125'],hip02:['股骨頭缺血性壞死',2,'髖關節 類固醇 飲酒','34d509'],hip03:['髖部骨折',4,'跌倒 股骨頸 轉子間 手術 骨質疏鬆','dba986'],hip03r:['髖部骨折術後復健',3,'運動 助行器 手杖 樓梯','8b73ff'],
+k01s:['人工膝關節置換手術',2,'換膝 TKA 膝蓋','9942eb'],k01t:['半膝、全膝怎麼選？',1,'單髁 UKA 換膝 膝蓋','cd05a6'],k01m:['人工膝關節能用多久？',1,'換膝 使用年限 材料 膝蓋','540954'],k01r:['換膝術後復健時間表',1,'人工膝關節 運動 膝蓋','4d5a7d'],
+walk:['助行器和手杖怎麼用？',1,'拐杖 走路 樓梯','8fe3f4'],
+tha01:['人工髖關節置換手術',1,'換髖 THA 全髖 髖關節','c065e1'],
+tha02:['人工髖關節能用多久？',1,'換髖 THA 使用年限 材料 陶瓷 健保 自費 髖關節','9dc51c'],
+tha03:['人工髖關節怎麼開？',1,'換髖 THA 手術入路 前開 側開 後開 DAA 傷口 髖關節','17a443'],
+tha04:['正前開微創人工髖關節置換',1,'換髖 THA DAA 前開 前側入路 微創 髖關節','21dca8'],
+tha05:['人工髖關節置換術後復健時間表',1,'換髖 THA 運動 走路 助行器 髖關節','6a483e']};
 // 分類：[代號, 名稱, 單張代號]；同一份可放在多個分類，有單張的分類才會出現
 const G=[
 ['neck','頸椎',[]],['back','腰椎',[]],['shoulder','肩部',[]],['elbow','手肘',[]],['wrist','手腕',[]],['hand','手部',[]],
@@ -55,13 +55,14 @@ const SITE='https://orthodrwcc.github.io/',isSite=location.hostname=='orthodrwcc
 const hasQ=()=>!isSite&&typeof qrcode=='function';
 function qr(h){const q=qrcode(0,'M');q.addData(SITE+'#'+h);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+4} ${r+4}h1v1h-1z`;return`<svg viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="QR code" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
 function big(h){const[c,n]=h.split('-'),e=T[c];$('qt').textContent=e[0]+(n&&e[1]>1?`（第 ${n} 張）`:'');$('qb').innerHTML=qr(h);$('q').showModal()}
-const rows=l=>`<div class="list">${l.map(c=>`<div class="li"><a class="row" href="#${c}"><img src="img/${c}-t.jpg" alt="" loading="lazy"><span><b>${T[c][0]}</b><span>${T[c][1]} 張圖</span></span></a>${hasQ()?`<button data-q="${c}" aria-label="${T[c][0]} QR code">QR code</button>`:''}</div>`).join('')}</div>`;
+const ver=c=>isSite?'?v='+T[c][3]:'';
+const rows=l=>`<div class="list">${l.map(c=>`<div class="li"><a class="row" href="#${c}"><img src="img/${c}-t.jpg${ver(c)}" alt="" loading="lazy"><span><b>${T[c][0]}</b><span>${T[c][1]} 張圖</span></span></a>${hasQ()?`<button data-q="${c}" aria-label="${T[c][0]} QR code">QR code</button>`:''}</div>`).join('')}</div>`;
 const tiles=()=>`<div class="tiles">${G.map(([k,n,l])=>`<a class="tile" href="#${k}"><b>${n}</b><i>${l.length} 份</i><span>${l.map(c=>T[c][0].replace(/（.*/,'')).join('、')}</span></a>`).join('')}</div>`;
 // 搜尋：每個詞都要出現在標題、別稱或分類名稱
-function hits(){const w=find.toLowerCase().split(/\s+/).filter(Boolean),l=Object.keys(T).filter(c=>{const t=(T[c].join(' ')+' '+G.filter(g=>g[2].includes(c)).map(g=>g[1])).toLowerCase();return w.every(x=>t.includes(x))});$('r').innerHTML=!w.length?tiles():l.length?rows(l):'<p class="hint">找不到相關單張，請換個說法，或清空後從部位選擇。</p>'}
+function hits(){const w=find.toLowerCase().split(/\s+/).filter(Boolean),l=Object.keys(T).filter(c=>{const t=(T[c][0]+' '+T[c][2]+' '+G.filter(g=>g[2].includes(c)).map(g=>g[1])).toLowerCase();return w.every(x=>t.includes(x))});$('r').innerHTML=!w.length?tiles():l.length?rows(l):'<p class="hint">找不到相關單張，請換個說法，或清空後從部位選擇。</p>'}
 function show(){const[h,at]=location.hash.slice(1).split('-'),e=Object.hasOwn(T,h)&&T[h],g=G.find(x=>x[0]==h),Q=hasQ(),M=$('m');
 if(e){const p=G.find(x=>x[0]==from&&x[2].includes(h))||G.find(x=>x[2].includes(h)),o=p?p[2].filter(c=>c!=h):[];$('ti').textContent=e[0];
-M.innerHTML=`<a class="back" href="#${p?p[0]:'all'}">‹ 返回${p?p[1]:'部位選單'}</a><p class="hint">${e[1]>1?`共 ${e[1]} 張，請往下滑。`:''}點圖片可以放大。</p>`+Array.from({length:e[1]},(_,i)=>{const q=h+(e[1]>1?'-'+(i+1):'');return`<div class="fig${Q?' q':''}" id="f${i+1}"><button class="pic" data-n="${i+1}"><img src="img/${h}-${i+1}.jpg" ${i?'loading="lazy"':''} alt="${e[0]}，第 ${i+1} 張圖，點選可放大"></button>${Q?`<button class="qb" data-q="${q}">${qr(q)}手機掃描看這張<br>點一下可放大</button>`:''}</div>`}).join('')+(o.length?`<h2>${p[1]}的其他單張</h2>`+rows(o):'')+'<p style="margin-top:22px"><a class="btn" href="#all">選其他部位</a></p>'}
+M.innerHTML=`<a class="back" href="#${p?p[0]:'all'}">‹ 返回${p?p[1]:'部位選單'}</a><p class="hint">${e[1]>1?`共 ${e[1]} 張，請往下滑。`:''}點圖片可以放大。</p>`+Array.from({length:e[1]},(_,i)=>{const q=h+(e[1]>1?'-'+(i+1):'');return`<div class="fig${Q?' q':''}" id="f${i+1}"><button class="pic" data-n="${i+1}"><img src="img/${h}-${i+1}.jpg${ver(h)}" ${i?'loading="lazy"':''} alt="${e[0]}，第 ${i+1} 張圖，點選可放大"></button>${Q?`<button class="qb" data-q="${q}">${qr(q)}手機掃描看這張<br>點一下可放大</button>`:''}</div>`}).join('')+(o.length?`<h2>${p[1]}的其他單張</h2>`+rows(o):'')+'<p style="margin-top:22px"><a class="btn" href="#all">選其他部位</a></p>'}
 else if(g){from=g[0];$('ti').textContent=g[1]+'衛教';M.innerHTML=`<nav class="chips" aria-label="部位與系列"><a href="#all">全部部位</a>${G.map(x=>`<a href="#${x[0]}" ${x==g?'aria-current="page"':''}>${x[1]}</a>`).join('')}</nav>`+rows(g[2]);const c=M.querySelector('[aria-current]');c.parentNode.scrollLeft=c.offsetLeft-90}
 else{from='';$('ti').textContent='骨科衛教圖鑑';M.innerHTML='<input id="s" type="search" placeholder="搜尋，例如：膝蓋痛、復健" aria-label="搜尋衛教單張" autocomplete="off"><div id="r"></div>';$('s').value=find;$('s').oninput=()=>{find=$('s').value;hits()};hits()}
 scrollTo(0,0);if(e&&at>1)$('f'+at)?.scrollIntoView()}
