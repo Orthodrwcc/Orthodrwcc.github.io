@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>骨科衛教圖鑑</title>
+<meta name="description" content="骨科醫師王建捷的病人衛教單張，中文圖文，手機直式版面。病人掃描 QR code 後看到對應主題的圖卡，也可以從清單選擇膝部、髖部、人工關節與輔具主題，點圖可放大。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1c22);--ink:light-dark(#103152,#e6f0f2);--dim:light-dark(#4b6377,#a9bfc6);--teal:#006d6f;--soft:light-dark(#e6f4f1,#15303a);--line:light-dark(#cfe0df,#2a4650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:30px;line-height:1.25;text-wrap:balance}h2{font-size:22px;margin:28px 0 10px}
+header{background:var(--teal);color:#fff;padding:18px 16px}header>div,main,footer{max-width:720px;margin:auto}header p{opacity:.92;font-size:16px}
+main{padding:16px 16px 28px}a,button{font:inherit;color:inherit}:focus-visible{outline:3px solid #e08a3c;outline-offset:2px}
+.row{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:44px}.row img{width:104px;height:73px;border-radius:6px;flex:none;background:var(--soft)}.row b{display:block;line-height:1.4}.row span span{font-size:15px;color:var(--dim)}
+.pic{display:block;width:100%;padding:0;border:0;background:var(--soft);border-radius:8px;overflow:hidden;margin:0 0 16px;cursor:zoom-in;aspect-ratio:4/5}.pic img{display:block;width:100%;height:100%}
+.hint{color:var(--dim);font-size:16px;margin-bottom:12px}.btn{display:inline-block;padding:11px 20px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;border:0;cursor:pointer}
+footer{padding:18px 16px 40px;border-top:1px solid var(--line);font-size:16px;color:var(--dim)}footer b{color:light-dark(#ac3f24,#ffab93)}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#fff}dialog div{width:100%;height:100%;overflow:auto}dialog img{display:block;width:max(780px,100%);height:auto}dialog button{position:fixed;right:12px;bottom:max(16px,env(safe-area-inset-bottom));z-index:1}
+</style></head><body>
+<header><div><h1 id="ti">骨科衛教圖鑑</h1><p>骨科醫師王建捷</p></div></header>
+<main id="m"></main>
+<footer><p>衛教資訊僅供參考，請與您的醫師討論。本頁不提供線上看診。</p><p><b>突然胸痛、呼吸困難或嚴重外傷，請立即撥打 119。</b></p></footer>
+<dialog id="z" aria-label="放大圖片"><div><img id="zi" alt=""></div><button class="btn" id="zx">關閉</button></dialog>
+<script>{
+// [代號, 標題, 圖片數]
+const G={
+'膝部':[['k01','膝退化性關節炎',2],['k02','半月板撕裂',2],['k02r','半月板後根撕裂',1],['k02s','半月板受傷後恢復運動',1],['k03','髕股疼痛症候群（膝蓋前側痛）',2],['k04','髕骨外翻',2],['k05','前十字韌帶斷裂',2]],
+'髖部':[['hip01','髖退化性關節炎',2],['hip02','股骨頭缺血性壞死',2],['hip03','髖部骨折',4],['hip03r','髖部骨折術後復健',3]],
+'人工關節':[['k01s','人工膝關節置換手術',2],['k01t','半膝、全膝怎麼選？',1],['k01m','人工膝關節能用多久？',1],['k01r','換膝術後復健時間表',1]],
+'輔具':[['walk','助行器和手杖怎麼用？',1]]};
+const $=i=>document.getElementById(i),all=Object.values(G).flat();
+function show(){const h=location.hash.slice(1),e=all.find(x=>x[0]==h);$('ti').textContent=e?e[1]:'骨科衛教圖鑑';
+$('m').innerHTML=e?`<p class="hint">${e[2]>1?`共 ${e[2]} 張，請往下滑。`:''}點圖片可以放大。</p>`+Array.from({length:e[2]},(_,i)=>`<button class="pic" data-n="${i+1}"><img src="img/${e[0]}-${i+1}.jpg" ${i?'loading="lazy"':''} alt="${e[1]}，第 ${i+1} 張圖，點選可放大"></button>`).join('')+'<a class="btn" href="#all">看其他衛教單張</a>'
+:Object.entries(G).map(([g,l])=>`<h2>${g}</h2>`+l.map(x=>`<a class="row" href="#${x[0]}"><img src="img/${x[0]}-t.jpg" alt="" loading="lazy"><span><b>${x[1]}</b><span>${x[2]} 張圖</span></span></a>`).join('')).join('');scrollTo(0,0)}
+addEventListener('hashchange',show);
+$('m').onclick=v=>{const b=v.target.closest('.pic');if(!b)return;const s=b.firstChild;$('zi').src=s.src;$('zi').alt=s.alt;$('z').showModal();$('z').firstElementChild.scrollTo(0,0)};
+$('zx').onclick=()=>$('z').close();show();
+}</script></body></html>
