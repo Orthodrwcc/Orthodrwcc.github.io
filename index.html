@@ -13,6 +13,11 @@ main{padding:16px 16px 28px}a,button{font:inherit;color:inherit}:focus-visible{o
 .row{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:44px}.row img{width:104px;height:73px;border-radius:6px;flex:none;background:var(--soft)}.row b{display:block;line-height:1.4}.row span span{font-size:15px;color:var(--dim)}
 .pic{display:block;width:100%;padding:0;border:0;background:var(--soft);border-radius:8px;overflow:hidden;margin:0 0 16px;cursor:zoom-in;aspect-ratio:4/5}.pic img{display:block;width:100%;height:100%}
 .hint{color:var(--dim);font-size:16px;margin-bottom:12px}.btn{display:inline-block;padding:11px 20px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;border:0;cursor:pointer}
+/* QR code 只在 Claude 上的圖鑑顯示；病人網站不顯示 */
+.li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.li .row{flex:1;border:0}.li button{flex:none;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;font-size:16px}
+.fig.q{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:16px;align-items:start}.fig{scroll-margin-top:12px}.qb{position:sticky;top:12px;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#103152;cursor:pointer;font-size:15px;line-height:1.4}.qb svg,#qb svg{display:block;width:100%;height:auto}
+@media(max-width:560px){.fig.q{grid-template-columns:minmax(0,1fr)}.qb{position:static;width:170px;margin:-4px auto 22px}}
+#q{width:min(420px,calc(100vw - 24px));height:fit-content;margin:auto;padding:20px;border-radius:12px;color:#103152;text-align:center}#q::backdrop{background:#0009}#q p{font-size:18px}#q button{position:static}#q #qb{width:100%;height:auto;max-width:320px;margin:8px auto}
 footer{padding:18px 16px 40px;border-top:1px solid var(--line);font-size:16px;color:var(--dim)}footer b{color:light-dark(#ac3f24,#ffab93)}
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#fff}dialog div{width:100%;height:100%;overflow:auto}dialog img{display:block;width:max(780px,100%);height:auto}dialog button{position:fixed;right:12px;bottom:max(16px,env(safe-area-inset-bottom));z-index:1}
 </style></head><body>
@@ -20,6 +25,7 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding
 <main id="m"></main>
 <footer><p>衛教資訊僅供參考，請與您的醫師討論。本頁不提供線上看診。</p><p><b>突然胸痛、呼吸困難或嚴重外傷，請立即撥打 119。</b></p></footer>
 <dialog id="z" aria-label="放大圖片"><div><img id="zi" alt=""></div><button class="btn" id="zx">關閉</button></dialog>
+<dialog id="q" aria-labelledby="qt"><h2 id="qt" style="margin:0"></h2><p>請用手機相機掃描，觀看衛教圖</p><div id="qb"></div><button class="btn" id="qx">關閉</button></dialog>
 <script>{
 // [代號, 標題, 圖片數]
 const G={
@@ -28,10 +34,16 @@ const G={
 '人工關節':[['k01s','人工膝關節置換手術',2],['k01t','半膝、全膝怎麼選？',1],['k01m','人工膝關節能用多久？',1],['k01r','換膝術後復健時間表',1]],
 '輔具':[['walk','助行器和手杖怎麼用？',1]]};
 const $=i=>document.getElementById(i),all=Object.values(G).flat();
-function show(){const h=location.hash.slice(1),e=all.find(x=>x[0]==h);$('ti').textContent=e?e[1]:'骨科衛教圖鑑';
-$('m').innerHTML=e?`<p class="hint">${e[2]>1?`共 ${e[2]} 張，請往下滑。`:''}點圖片可以放大。</p>`+Array.from({length:e[2]},(_,i)=>`<button class="pic" data-n="${i+1}"><img src="img/${e[0]}-${i+1}.jpg" ${i?'loading="lazy"':''} alt="${e[1]}，第 ${i+1} 張圖，點選可放大"></button>`).join('')+'<a class="btn" href="#all">看其他衛教單張</a>'
-:Object.entries(G).map(([g,l])=>`<h2>${g}</h2>`+l.map(x=>`<a class="row" href="#${x[0]}"><img src="img/${x[0]}-t.jpg" alt="" loading="lazy"><span><b>${x[1]}</b><span>${x[2]} 張圖</span></span></a>`).join('')).join('');scrollTo(0,0)}
+const SITE='https://orthodrwcc.github.io/',isSite=location.hostname=='orthodrwcc.github.io';
+// QR code 指向病人網站；#代號 是整份單張，#代號-2 會直接捲到第 2 張
+const hasQ=()=>!isSite&&typeof qrcode=='function';
+function qr(h){const q=qrcode(0,'M');q.addData(SITE+'#'+h);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+4} ${r+4}h1v1h-1z`;return`<svg viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="QR code" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+function big(h){const[c,n]=h.split('-'),e=all.find(x=>x[0]==c);$('qt').textContent=e[1]+(n&&e[2]>1?`（第 ${n} 張）`:'');$('qb').innerHTML=qr(h);$('q').showModal()}
+function show(){const[h,at]=location.hash.slice(1).split('-'),Q=hasQ(),e=all.find(x=>x[0]==h);$('ti').textContent=e?e[1]:'骨科衛教圖鑑';
+$('m').innerHTML=e?`<p class="hint">${e[2]>1?`共 ${e[2]} 張，請往下滑。`:''}點圖片可以放大。</p>`+Array.from({length:e[2]},(_,i)=>`<div class="fig${Q?' q':''}" id="f${i+1}"><button class="pic" data-n="${i+1}"><img src="img/${e[0]}-${i+1}.jpg" ${i?'loading="lazy"':''} alt="${e[1]}，第 ${i+1} 張圖，點選可放大"></button>${Q?`<button class="qb" data-q="${e[0]}${e[2]>1?'-'+(i+1):''}">${qr(e[0]+(e[2]>1?'-'+(i+1):''))}手機掃描看這張<br>點一下可放大</button>`:''}</div>`).join('')+'<a class="btn" href="#all">看其他衛教單張</a>'
+:Object.entries(G).map(([g,l])=>`<h2>${g}</h2>`+l.map(x=>`${Q?'<div class="li">':''}<a class="row" href="#${x[0]}"><img src="img/${x[0]}-t.jpg" alt="" loading="lazy"><span><b>${x[1]}</b><span>${x[2]} 張圖</span></span></a>${Q?`<button data-q="${x[0]}" aria-label="${x[1]} QR code">QR code</button></div>`:''}`).join('')).join('');scrollTo(0,0);if(e&&at>1)$('f'+at)?.scrollIntoView()}
 addEventListener('hashchange',show);
-$('m').onclick=v=>{const b=v.target.closest('.pic');if(!b)return;const s=b.firstChild;$('zi').src=s.src;$('zi').alt=s.alt;$('z').showModal();$('z').firstElementChild.scrollTo(0,0)};
-$('zx').onclick=()=>$('z').close();show();
+$('m').onclick=v=>{const k=v.target.closest('[data-q]');if(k)return big(k.dataset.q);const b=v.target.closest('.pic');if(!b)return;const s=b.firstChild;$('zi').src=s.src;$('zi').alt=s.alt;$('z').showModal();$('z').firstElementChild.scrollTo(0,0)};
+$('zx').onclick=()=>$('z').close();$('qx').onclick=()=>$('q').close();show();
+if(!isSite){const t=document.createElement('script');t.src='qrcode.js';t.onload=show;document.head.append(t)}
 }</script></body></html>
