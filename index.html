@@ -83,5 +83,7 @@ scrollTo(0,0);if(e&&at>1)$('f'+at)?.scrollIntoView()}
 addEventListener('hashchange',show);
 $('m').onclick=v=>{const k=v.target.closest('[data-q]');if(k)return big(k.dataset.q);const b=v.target.closest('.pic');if(!b)return;const s=b.firstChild;$('zi').src=s.src;$('zi').alt=s.alt;$('z').showModal();$('z').firstElementChild.scrollTo(0,0)};
 $('zx').onclick=()=>$('z').close();$('qx').onclick=()=>$('q').close();show();
+// 手機會暫存舊頁面約 10 分鐘：開啟或切回頁面時向網站要最新版，內容不同就重新載入（一分鐘內只重載一次）
+if(isSite){const me=document.currentScript.textContent,ck=async()=>{try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok||(await r.text()).includes(me))return;const k='rl',n=Date.now();if(n-(sessionStorage.getItem(k)||0)<6e4)return;sessionStorage.setItem(k,n);location.reload()}catch{}};ck();document.addEventListener('visibilitychange',()=>document.hidden||ck())}
 if(!isSite){const t=document.createElement('script');t.src='qrcode.js';t.onload=show;document.head.append(t)}
 }</script></body></html>
