@@ -60,14 +60,15 @@ shoulder05:['肩部鈣化性肌腱炎',1,'鈣化 鈣質沉積 棘上肌 肩膀�
 shoulder06:['肱二頭肌長頭肌腱炎',1,'二頭肌腱炎 肩膀前面痛 肩膀痛 提重物痛 大力水手 肌腱斷裂','937360','SHOULDER06'],
 shoulder07:['肩關節脫臼與反覆性不穩定',1,'肩膀脫臼 脫位 習慣性脫臼 肩膀鬆動 關節唇 復位','319f50','SHOULDER07'],
 shoulder08:['肩鎖關節脫位',1,'肩鎖關節脫臼 鎖骨凸起 肩膀凸一塊 AC joint 韌帶撕裂 跌倒','a7c21f','SHOULDER08'],
-shoulder09:['鎖骨骨折',1,'鎖骨斷掉 摔車 跌倒 肩膀腫痛 吊帶 骨板 鋼板 手術 戒菸 不癒合','0c305c','SHOULDER09']};
+shoulder09:['鎖骨骨折',1,'鎖骨斷掉 摔車 跌倒 肩膀腫痛 吊帶 骨板 鋼板 手術 戒菸 不癒合','0c305c','SHOULDER09'],
+shoulder10:['近端肱骨骨折',1,'上臂骨折 肩膀骨折 外科頸骨折 大結節骨折 跌倒 骨質疏鬆 反式人工肩關節 反置式 健保 自費','ac1114','SHOULDER10']};
 // 2026-12-26 統一編碼前的舊代號；已印出的 QR code 仍會用到，請勿刪除
 const OLD={k01:'knee01',k02:'knee02',k03:'knee03',k04:'knee04',k05:'knee05',k02r:'knee06',k02s:'knee07',k01s:'tka01',k01m:'tka02',k01t:'tka03',k01r:'tka04',k01v:'tka05',hip03r:'hip04',walk:'ger01'};
 // 分類：[代號, 名稱, 單張代號]；同一份可放在多個分類，有單張的分類才會出現
 const G=[
-['neck','頸椎',[]],['back','腰椎',[]],['shoulder','肩部',['shoulder01','shoulder02','shoulder03','shoulder04','shoulder05','shoulder06','shoulder07','shoulder08','shoulder09']],['elbow','手肘',[]],['wrist','手腕',[]],['hand','手部',[]],
+['neck','頸椎',[]],['back','腰椎',[]],['shoulder','肩部',['shoulder01','shoulder02','shoulder03','shoulder04','shoulder05','shoulder06','shoulder07','shoulder08','shoulder09','shoulder10']],['elbow','手肘',[]],['wrist','手腕',[]],['hand','手部',[]],
 ['hip','髖部',['hip01','hip02','hip03','hip04','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08','tha09','tha10','tha11']],['knee','膝部',['knee01','knee02','knee03','knee04','knee05','knee06','knee07']],['ankle','腳踝',[]],['foot','足部',[]],
-['joint','人工關節',['tka01','tka02','tka03','tka04','tka05','tka06','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08','tha09','tha10','tha11']],['fracture','骨折照護',['hip03','hip04','shoulder09']],['tumor','骨骼肌肉腫瘤',[]],['bone','骨質疏鬆',[]],['sport','運動傷害',[]],['inject','注射治療',[]],['arthritis','常見關節疾病',[]],['imaging','影像檢查',[]],['senior','高齡骨科',['ger01']],['child','兒童骨科',[]]].filter(g=>g[2].length);
+['joint','人工關節',['tka01','tka02','tka03','tka04','tka05','tka06','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08','tha09','tha10','tha11']],['fracture','骨折照護',['hip03','hip04','shoulder09','shoulder10']],['tumor','骨骼肌肉腫瘤',[]],['bone','骨質疏鬆',[]],['sport','運動傷害',[]],['inject','注射治療',[]],['arthritis','常見關節疾病',[]],['imaging','影像檢查',[]],['senior','高齡骨科',['ger01']],['child','兒童骨科',[]]].filter(g=>g[2].length);
 // 依圖上編碼排序；人工膝關節排在人工髖關節前面
 const K=c=>T[c][4].replace('TKA','T0');G.forEach(g=>g[2].sort((a,b)=>K(a)<K(b)?-1:1));
 const $=i=>document.getElementById(i);let from='',find='';
