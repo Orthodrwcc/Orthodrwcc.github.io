@@ -70,12 +70,14 @@ wrist02:['媽媽手居家復健 3 招',1,'狄奎凡氏腱鞘炎 媽媽手 復健
 wrist03:['腕隧道症候群',1,'腕隧道 手麻 正中神經 滑鼠手 CTS carpal tunnel','4d0c55','WRIST03'],
 wrist04:['腕隧道症候群居家復健',1,'腕隧道 手麻 復健 運動 正中神經滑動 肌腱滑動 CTS carpal tunnel','2034a9','WRIST04'],
 wrist05:['手腕腱鞘囊腫',1,'腱鞘囊腫 水瘤 手腕腫塊 手腕凸起 ganglion','deeba7','WRIST05'],
-wrist06:['遠端橈骨骨折',1,'橈骨遠端骨折 手腕骨折 手腕斷掉 跌倒 石膏 distal radius fracture','f15143','WRIST06']};
+wrist06:['遠端橈骨骨折',1,'橈骨遠端骨折 手腕骨折 手腕斷掉 跌倒 石膏 distal radius fracture','f15143','WRIST06'],
+wrist07:['TFCC 損傷',1,'三角纖維軟骨複合體 三角纖維軟骨損傷 手腕小指側痛 尺側 手腕扭傷','e355f0','WRIST07'],
+wrist08:['TFCC 損傷居家復健',1,'三角纖維軟骨複合體 三角纖維軟骨損傷 手腕復健 運動 小指側','2c2187','WRIST08']};
 // 2026-12-26 統一編碼前的舊代號；已印出的 QR code 仍會用到，請勿刪除
 const OLD={k01:'knee01',k02:'knee02',k03:'knee03',k04:'knee04',k05:'knee05',k02r:'knee06',k02s:'knee07',k01s:'tka01',k01m:'tka02',k01t:'tka03',k01r:'tka04',k01v:'tka05',hip03r:'hip04',walk:'ger01'};
 // 分類：[代號, 名稱, 單張代號]；同一份可放在多個分類，有單張的分類才會出現
 const G=[
-['neck','頸椎',[]],['back','腰椎',[]],['shoulder','肩部',['shoulder01','shoulder02','shoulder03','shoulder04','shoulder05','shoulder06','shoulder07','shoulder08','shoulder09','shoulder10','shoulder11','tsa01','tsa02']],['elbow','手肘',[]],['wrist','手腕',['wrist01','wrist02','wrist03','wrist04','wrist05','wrist06']],['hand','手部',[]],
+['neck','頸椎',[]],['back','腰椎',[]],['shoulder','肩部',['shoulder01','shoulder02','shoulder03','shoulder04','shoulder05','shoulder06','shoulder07','shoulder08','shoulder09','shoulder10','shoulder11','tsa01','tsa02']],['elbow','手肘',[]],['wrist','手腕',['wrist01','wrist02','wrist03','wrist04','wrist05','wrist06','wrist07','wrist08']],['hand','手部',[]],
 ['hip','髖部',['hip01','hip02','hip03','hip04','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08','tha09','tha10','tha11']],['knee','膝部',['knee01','knee02','knee03','knee04','knee05','knee06','knee07']],['ankle','腳踝',[]],['foot','足部',[]],
 ['joint','人工關節',['tka01','tka02','tka03','tka04','tka05','tka06','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08','tha09','tha10','tha11','tsa01','tsa02']],['fracture','骨折照護',['hip03','hip04','shoulder09','shoulder10','wrist06']],['tumor','骨骼肌肉腫瘤',[]],['bone','骨質疏鬆',[]],['sport','運動傷害',[]],['inject','注射治療',[]],['arthritis','常見關節疾病',[]],['imaging','影像檢查',[]],['senior','高齡骨科',['ger01']],['child','兒童骨科',[]]].filter(g=>g[2].length);
 // 依圖上編碼排序；人工膝關節排在人工髖關節前面
