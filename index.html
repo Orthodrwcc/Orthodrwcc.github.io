@@ -86,12 +86,13 @@ hand10:['掌骨及指骨骨折後居家復健',1,'手指骨折 手掌骨折 復�
 back01:['下背痛',1,'腰痛 腰痠背痛 閃到腰 腰椎 low back pain','41204a','BACK01'],
 back02:['下背痛居家復健 3 招',1,'腰痛 腰痠背痛 復健 運動 核心 橋式 抱膝','772f5a','BACK02'],
 back03:['腰椎椎間盤突出',1,'坐骨神經痛 腿麻 腳麻 腿痛 HIVD 軟骨突出 sciatica','213761','BACK03'],
-back04:['腰椎椎間盤突出居家運動',1,'坐骨神經痛 復健 運動 核心 收小腹 趴姿 腿麻 HIVD','fc5f79','BACK04']};
+back04:['腰椎椎間盤突出居家運動',1,'坐骨神經痛 復健 運動 核心 收小腹 趴姿 腿麻 HIVD','fc5f79','BACK04'],
+back05:['腰椎管狹窄症',1,'腰椎椎管狹窄 走不遠 間歇性跛行 神經性跛行 腿麻 spinal stenosis','0b8642','BACK05']};
 // 2026-12-26 統一編碼前的舊代號；已印出的 QR code 仍會用到，請勿刪除
 const OLD={k01:'knee01',k02:'knee02',k03:'knee03',k04:'knee04',k05:'knee05',k02r:'knee06',k02s:'knee07',k01s:'tka01',k01m:'tka02',k01t:'tka03',k01r:'tka04',k01v:'tka05',hip03r:'hip04',walk:'ger01'};
 // 分類：[代號, 名稱, 單張代號]；同一份可放在多個分類，有單張的分類才會出現
 const G=[
-['neck','頸椎',[]],['back','腰椎',['back01','back02','back03','back04']],['shoulder','肩部',['shoulder01','shoulder02','shoulder03','shoulder04','shoulder05','shoulder06','shoulder07','shoulder08','shoulder09','shoulder10','shoulder11','tsa01','tsa02']],['elbow','手肘',[]],['wrist','手腕',['wrist01','wrist02','wrist03','wrist04','wrist05','wrist06','wrist07','wrist08']],['hand','手部',['hand01','hand02','hand03','hand04','hand05','hand06','hand07','hand08','hand09','hand10']],
+['neck','頸椎',[]],['back','腰椎',['back01','back02','back03','back04','back05']],['shoulder','肩部',['shoulder01','shoulder02','shoulder03','shoulder04','shoulder05','shoulder06','shoulder07','shoulder08','shoulder09','shoulder10','shoulder11','tsa01','tsa02']],['elbow','手肘',[]],['wrist','手腕',['wrist01','wrist02','wrist03','wrist04','wrist05','wrist06','wrist07','wrist08']],['hand','手部',['hand01','hand02','hand03','hand04','hand05','hand06','hand07','hand08','hand09','hand10']],
 ['hip','髖部',['hip01','hip02','hip03','hip04','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08','tha09','tha10','tha11']],['knee','膝部',['knee01','knee02','knee03','knee04','knee05','knee06','knee07']],['ankle','腳踝',[]],['foot','足部',[]],
 ['joint','人工關節',['tka01','tka02','tka03','tka04','tka05','tka06','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08','tha09','tha10','tha11','tsa01','tsa02']],['fracture','骨折照護',['hip03','hip04','shoulder09','shoulder10','wrist06','hand08','hand09','hand10']],['tumor','骨骼肌肉腫瘤',[]],['bone','骨質疏鬆',[]],['sport','運動傷害',[]],['inject','注射治療',[]],['arthritis','常見關節疾病',[]],['imaging','影像檢查',[]],['senior','高齡骨科',['ger01']],['child','兒童骨科',[]]].filter(g=>g[2].length);
 // 依圖上編碼排序；人工膝關節排在人工髖關節前面
