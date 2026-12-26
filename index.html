@@ -55,12 +55,13 @@ tha11:['換髖前要準備什麼？',1,'人工髖關節 術前準備 住院流�
 shoulder01:['五十肩',1,'沾黏性肩關節囊炎 冰凍肩 肩膀痛 肩膀僵硬 手抬不高 糖尿病 類固醇','f887af','SHOULDER01'],
 shoulder02:['五十肩居家復健 5 招',1,'沾黏性肩關節囊炎 冰凍肩 肩膀運動 鐘擺運動 滑毛巾 伸展 木棍','a6a4f1','SHOULDER02'],
 shoulder03:['旋轉肌袖撕裂',1,'旋轉肌腱撕裂 旋轉肌腱破裂 棘上肌 肩膀痛 手抬不起來 MRI 磁振造影','d567b8','SHOULDER03'],
-shoulder04:['肩峰下疼痛症候群',1,'肩夾擠症候群 夾擠 肩膀痛 抬手痛 疼痛弧 滑囊炎','2ced9d','SHOULDER04']};
+shoulder04:['肩峰下疼痛症候群',1,'肩夾擠症候群 夾擠 肩膀痛 抬手痛 疼痛弧 滑囊炎','2ced9d','SHOULDER04'],
+shoulder05:['肱二頭肌長頭肌腱炎',1,'二頭肌腱炎 肩膀前面痛 肩膀痛 提重物痛 大力水手 肌腱斷裂','ab5e56','SHOULDER05']};
 // 2026-12-26 統一編碼前的舊代號；已印出的 QR code 仍會用到，請勿刪除
 const OLD={k01:'knee01',k02:'knee02',k03:'knee03',k04:'knee04',k05:'knee05',k02r:'knee06',k02s:'knee07',k01s:'tka01',k01m:'tka02',k01t:'tka03',k01r:'tka04',k01v:'tka05',hip03r:'hip04',walk:'ger01'};
 // 分類：[代號, 名稱, 單張代號]；同一份可放在多個分類，有單張的分類才會出現
 const G=[
-['neck','頸椎',[]],['back','腰椎',[]],['shoulder','肩部',['shoulder01','shoulder02','shoulder03','shoulder04']],['elbow','手肘',[]],['wrist','手腕',[]],['hand','手部',[]],
+['neck','頸椎',[]],['back','腰椎',[]],['shoulder','肩部',['shoulder01','shoulder02','shoulder03','shoulder04','shoulder05']],['elbow','手肘',[]],['wrist','手腕',[]],['hand','手部',[]],
 ['hip','髖部',['hip01','hip02','hip03','hip04','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08','tha09','tha10','tha11']],['knee','膝部',['knee01','knee02','knee03','knee04','knee05','knee06','knee07']],['ankle','腳踝',[]],['foot','足部',[]],
 ['joint','人工關節',['tka01','tka02','tka03','tka04','tka05','tka06','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08','tha09','tha10','tha11']],['fracture','骨折照護',['hip03','hip04']],['tumor','骨骼肌肉腫瘤',[]],['bone','骨質疏鬆',[]],['sport','運動傷害',[]],['inject','注射治療',[]],['arthritis','常見關節疾病',[]],['imaging','影像檢查',[]],['senior','高齡骨科',['ger01']],['child','兒童骨科',[]]].filter(g=>g[2].length);
 // 依圖上編碼排序；人工膝關節排在人工髖關節前面
