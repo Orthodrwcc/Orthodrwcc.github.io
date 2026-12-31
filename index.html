@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>骨科衛教圖鑑</title>
+<meta name="description" content="骨科醫師王建捷的病人衛教單張，中文圖文，手機直式版面。病人掃描 QR code 後看到對應主題的圖卡，也可以先選部位或系列，或輸入關鍵字搜尋，點圖可放大。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1c22);--ink:light-dark(#103152,#e6f0f2);--dim:light-dark(#4b6377,#a9bfc6);--teal:#006d6f;--soft:light-dark(#e6f4f1,#15303a);--line:light-dark(#cfe0df,#2a4650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:30px;line-height:1.25;text-wrap:balance}h2{font-size:22px;margin:28px 0 10px}
+header{background:var(--teal);color:#fff;padding:18px 16px}header>div,main,footer{max-width:720px;margin:auto}header p{opacity:.92;font-size:16px}
+main{padding:16px 16px 28px}a,button{font:inherit;color:inherit}:focus-visible{outline:3px solid #e08a3c;outline-offset:2px}
+.row{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;min-height:44px}.row img{width:104px;height:73px;border-radius:6px;flex:none;background:var(--soft)}.row b{display:block;line-height:1.4}.row span span{font-size:15px;color:var(--dim)}
+.pic{display:block;width:100%;padding:0;border:0;background:var(--soft);border-radius:8px;overflow:hidden;margin:0 0 16px;cursor:zoom-in;aspect-ratio:4/5}.pic img{display:block;width:100%;height:100%}
+#s{width:100%;height:50px;padding:0 16px;font-size:18px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;margin-bottom:16px}#s::placeholder{color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}.tile{display:block;padding:14px 16px;border-radius:10px;background:var(--soft);text-decoration:none}.tile b{font-size:22px;line-height:1.3}.tile i{font-style:normal;float:right;font-size:16px;line-height:29px;color:var(--dim)}.tile span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.45;color:var(--dim);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.chips a{padding:7px 14px;min-height:44px;line-height:30px;border:1px solid var(--line);border-radius:22px;text-decoration:none;font-size:16px}.chips a[aria-current]{background:var(--teal);border-color:var(--teal);color:#fff}
+@media(max-width:679px){.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px 10px;scroll-padding:16px}.chips a{flex:none}}
+.back{display:inline-block;padding:9px 0;min-height:44px;color:light-dark(#006d6f,#7fd3cf)}h2:first-child{margin-top:4px}
+@media(min-width:680px){.list{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}header>div,main,footer{max-width:960px}.fig{max-width:760px;margin-inline:auto}}
+.hint{color:var(--dim);font-size:16px;margin-bottom:12px}.btn{display:inline-block;padding:11px 20px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;border:0;cursor:pointer}
+/* QR code 只在 Claude 上的圖鑑顯示；病人網站不顯示 */
+.li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}.li .row{flex:1;border:0}.li button{flex:none;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;font-size:16px}
+.fig.q{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:16px;align-items:start}.fig{scroll-margin-top:12px}.qb{position:sticky;top:12px;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#103152;cursor:pointer;font-size:15px;line-height:1.4}.qb svg,#qb svg{display:block;width:100%;height:auto}
+@media(max-width:560px){.fig.q{grid-template-columns:minmax(0,1fr)}.qb{position:static;width:170px;margin:-4px auto 22px}}
+#q{width:min(420px,calc(100vw - 24px));height:fit-content;margin:auto;padding:20px;border-radius:12px;color:#103152;text-align:center}#q::backdrop{background:#0009}#q p{font-size:18px}#q button{position:static}#q #qb{width:100%;height:auto;max-width:320px;margin:8px auto}
+footer{padding:18px 16px 40px;border-top:1px solid var(--line);font-size:16px;color:var(--dim)}footer b{color:light-dark(#ac3f24,#ffab93)}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#fff}dialog div{width:100%;height:100%;overflow:auto}dialog img{display:block;width:max(780px,100%);height:auto}dialog button{position:fixed;right:12px;bottom:max(16px,env(safe-area-inset-bottom));z-index:1}
+</style></head><body>
+<header><div><h1 id="ti">骨科衛教圖鑑</h1><p>骨科醫師王建捷</p></div></header>
+<main id="m"></main>
+<footer><p>衛教資訊僅供參考，請與您的醫師討論。本頁不提供線上看診。</p><p><b>突然胸痛、呼吸困難或嚴重外傷，請立即撥打 119。</b></p></footer>
+<dialog id="z" aria-label="放大圖片"><div><img id="zi" alt=""></div><button class="btn" id="zx">關閉</button></dialog>
+<dialog id="q" aria-labelledby="qt"><h2 id="qt" style="margin:0"></h2><p>請用手機相機掃描，觀看衛教圖</p><div id="qb"></div><button class="btn" id="qx">關閉</button></dialog>
+<script>{
+// 單張：代號:[標題, 圖片數, 搜尋用的其他說法, 圖檔版本, 圖上編碼]。換圖時版本會變，手機才不會顯示暫存的舊圖。代號已印在 QR code 上，請勿更改；網址與 QR code 用大寫的圖上編碼（#THA05）；小寫代號（#tha11）是 2026-12-26 重新排序前的舊網址，兩者號碼不一定相同，都要保留
+const T={
+knee01:['膝退化性關節炎',2,'膝蓋痛 退化 玻尿酸','c7c664','KNEE01'],
+hip01:['髖退化性關節炎',2,'鼠蹊部痛 退化','765125','HIP01'],
+hip02:['股骨頭缺血性壞死',2,'髖關節 類固醇 飲酒','34d509','HIP02'],
+hip03:['髖部骨折',4,'跌倒 股骨頸 轉子間 手術 骨質疏鬆','dba986','HIP03'],
+hip04:['髖部骨折術後復健',3,'運動 助行器 手杖 樓梯','a4215d','HIP04'],
+tka01:['人工膝關節置換手術',2,'換膝 TKA 膝蓋','fffb0c','TKA01'],
+tka03:['半膝、全膝怎麼選？',1,'單髁 UKA 換膝 膝蓋','ed2de1','TKA02'],
+tka02:['人工膝關節能用多久？',1,'換膝 使用年限 材料 膝蓋','64fef7','TKA03'],
+tka04:['換膝術後復健時間表',1,'人工膝關節 運動 膝蓋','c9b51e','TKA05'],
+ger01:['助行器和手杖怎麼用？',1,'拐杖 走路 樓梯','450f27','GER01'],
+tha01:['人工髖關節置換手術',1,'換髖 THA 全髖 髖關節','c065e1','THA01'],
+tha02:['人工髖關節能用多久？',1,'換髖 THA 使用年限 材料 陶瓷 健保 自費 髖關節','428709','THA04'],
+tha03:['人工髖關節怎麼開？',1,'換髖 THA 手術入路 前開 側開 後開 DAA 傷口 髖關節','198d28','THA02'],
+tha04:['正前開微創人工髖關節置換',1,'換髖 THA DAA 前開 前側入路 微創 髖關節','53ef8e','THA03'],
+tha05:['人工髖關節置換術後復健時間表',1,'換髖 THA 運動 走路 助行器 髖關節','97a87d','THA06'],
+tha06:['人工髖關節術後居家復健',1,'換髖 THA 運動 腳踝 臀部 大腿 髖關節','71c0e5','THA07'],
+tha07:['人工髖關節術後怎麼走？',1,'換髖 THA 走路 助行器 手杖 拐杖 樓梯 髖關節','689e8c','THA08'],
+tha08:['如何預防人工髖關節脫臼？',1,'換髖 THA 脫位 姿勢 翹腳 90度 坐椅 上下床 髖關節','a17b2a','THA09'],
+tha09:['換髖後能騎車、爬山嗎？',1,'人工髖關節 THA 運動 游泳 腳踏車 自行車 機車 健行 跑步 籃球 髖關節','8084a8','THA10'],
+tha10:['人工髖關節鬆脫與翻修手術',1,'換髖 THA 鬆動 再次手術 重做 髖關節','498a59','THA11'],
+tka05:['人工膝關節鬆脫與翻修手術',1,'換膝 TKA 鬆動 再次手術 重做 膝蓋','2678d6','TKA06'],
+tka06:['換膝前要準備什麼？',1,'人工膝關節 術前準備 住院流程 TKA 開刀前 出院 禁食 停藥 戒菸 抽菸 膝蓋','dfc6d6','TKA04'],
+tha11:['換髖前要準備什麼？',1,'人工髖關節 術前準備 住院流程 THA 開刀前 出院 禁食 停藥 戒菸 抽菸 髖關節','744648','THA05'],
+tsa01:['人工肩關節置換手術',1,'換肩 TSA 解剖型 反向型 反式 反置式 人工肩關節 旋轉肌袖','ec63fa','TSA01'],
+tsa02:['反式人工肩關節術後復健',1,'換肩復健 TSA 反式 反向型 反置式 人工肩關節 吊帶 術後復健','5b6102','TSA02'],
+shoulder01:['五十肩＋居家復健',2,'沾黏性肩關節囊炎 冰凍肩 肩膀痛 肩膀僵硬 手抬不高 糖尿病 類固醇 肩膀運動 鐘擺運動 滑毛巾 伸展 木棍','b4b100','SHOULDER01'],
+shoulder02:['旋轉肌袖撕裂',1,'旋轉肌腱撕裂 旋轉肌腱破裂 棘上肌 肩膀痛 手抬不起來 MRI 磁振造影','365c7b','SHOULDER02'],
+shoulder03:['肩峰下疼痛症候群',1,'肩夾擠症候群 夾擠 肩膀痛 抬手痛 疼痛弧 滑囊炎','682af8','SHOULDER03'],
+shoulder04:['肩部鈣化性肌腱炎',1,'鈣化 鈣質沉積 棘上肌 肩膀劇痛 半夜痛醒 手抬不起來 震波 超音波沖洗','16a2ef','SHOULDER04'],
+shoulder05:['肱二頭肌長頭肌腱炎',1,'二頭肌腱炎 肩膀前面痛 肩膀痛 提重物痛 大力水手 肌腱斷裂','ab5e56','SHOULDER05'],
+shoulder06:['肩關節脫臼與反覆性不穩定',1,'肩膀脫臼 脫位 習慣性脫臼 肩膀鬆動 關節唇 復位','619155','SHOULDER06'],
+shoulder07:['肩鎖關節脫位',1,'肩鎖關節脫臼 鎖骨凸起 肩膀凸一塊 AC joint 韌帶撕裂 跌倒','becca0','SHOULDER07'],
+shoulder08:['鎖骨骨折',1,'鎖骨斷掉 摔車 跌倒 肩膀腫痛 吊帶 骨板 鋼板 手術 戒菸 不癒合','39b1b8','SHOULDER08'],
+shoulder09:['近端肱骨骨折',1,'上臂骨折 肩膀骨折 外科頸骨折 大結節骨折 跌倒 骨質疏鬆 反式人工肩關節 反置式 健保 自費','6c4015','SHOULDER09'],
+shoulder10:['肩關節退化性關節炎',1,'肩關節炎 肩膀退化 骨刺 軟骨磨損 人工肩關節 肩膀僵硬 肩膀痛','e076c4','SHOULDER10'],
+elbow01:['網球肘＋居家復健',2,'肱骨外上髁炎 手肘外側痛 擰毛巾 PRP 類固醇 復健 伸展 離心訓練','dd4031','ELBOW01'],
+wrist01:['媽媽手＋居家復健',2,'狄奎凡氏腱鞘炎 狄克文氏 媽媽手 拇指痛 手腕痛 腱鞘炎 de quervain 復健 運動 拇指 手腕','d6dad7','WRIST01'],
+wrist02:['腕隧道症候群＋居家復健',2,'腕隧道 手麻 正中神經 滑鼠手 CTS carpal tunnel 復健 運動 正中神經滑動 肌腱滑動','b9c1ca','WRIST02'],
+wrist03:['手腕腱鞘囊腫',1,'腱鞘囊腫 水瘤 手腕腫塊 手腕凸起 ganglion','d6741c','WRIST03'],
+wrist04:['遠端橈骨骨折',1,'橈骨遠端骨折 手腕骨折 手腕斷掉 跌倒 石膏 distal radius fracture','6e7246','WRIST04'],
+wrist05:['TFCC 損傷＋居家復健',2,'三角纖維軟骨複合體 三角纖維軟骨損傷 手腕小指側痛 尺側 手腕扭傷 手腕復健 運動 小指側','920bb9','WRIST05'],
+hand01:['板機指＋居家復健',2,'扳機指 狹窄性屈指肌腱鞘炎 手指卡住 腱鞘炎 trigger finger 復健 運動 肌腱滑動','b9d553','HAND01'],
+hand02:['拇指基底關節炎＋居家復健',2,'拇指根部痛 第一腕掌關節 CMC 大拇指退化 關節炎 大拇指 復健 運動 網球','a00b88','HAND02'],
+hand03:['手指退化性關節炎＋居家復健',2,'手指關節變粗 手指變形 骨刺 DIP PIP 關節炎 手指僵硬 類風濕 復健 運動 鉤狀拳','b4edd7','HAND03'],
+hand04:['槌狀指',1,'錘狀指 鎚狀指 手指下垂 手指伸不直 棒球指 副木 mallet finger','8229d7','HAND04'],
+hand05:['掌骨骨折',1,'拳擊手骨折 手掌骨折 手背腫 握拳 打到牙齒 metacarpal boxer fracture','352407','HAND05'],
+hand06:['指骨骨折',1,'手指骨折 手指斷掉 吃蘿蔔乾 夾到手 phalangeal fracture','0160d2','HAND06'],
+hand07:['掌骨及指骨骨折後居家復健',1,'手指骨折 手掌骨折 復健 運動 鉤狀拳 僵硬','0d17b4','HAND07'],
+back01:['下背痛＋居家復健',2,'腰痛 腰痠背痛 閃到腰 腰椎 low back pain 復健 運動 核心 橋式 抱膝','529939','BACK01'],
+back02:['腰椎椎間盤突出＋居家運動',2,'坐骨神經痛 腿麻 腳麻 腿痛 HIVD 軟骨突出 sciatica 復健 運動 核心 收小腹 趴姿','359c26','BACK02'],
+back03:['腰椎管狹窄症＋居家復健',2,'腰椎椎管狹窄 走不遠 間歇性跛行 神經性跛行 腿麻 spinal stenosis 跛行 復健 運動 抱膝 坐站','79a31f','BACK03'],
+back04:['腰椎滑脫症',2,'腰椎滑脫 脊椎滑脫 椎弓解離 滑脫分級 spondylolisthesis','4a06e6','BACK04'],
+back05:['脊椎壓迫性骨折',1,'壓迫性骨折 脊椎骨折 骨質疏鬆 骨鬆 跌坐 駝背 變矮 背架 骨水泥','8264a9','BACK05'],
+knee02:['半月板撕裂＋恢復運動',3,'膝蓋 卡住 跑步 爬山 深蹲','97bcae','KNEE02'],
+knee03:['半月板後根撕裂',1,'膝蓋','432727','KNEE03'],
+knee04:['前十字韌帶斷裂',2,'膝蓋 ACL 運動傷害','8a8dd4','KNEE04'],
+knee05:['髕股疼痛症候群（膝蓋前側痛）',2,'跑者膝 上下樓梯','81cc95','KNEE05'],
+knee06:['髕骨外翻',2,'髕骨外傾 膝蓋骨 脫臼','ec9651','KNEE06'],
+elbow02:['高爾夫球肘＋居家復健',2,'肱骨內上髁炎 手肘內側痛 擰毛巾 PRP 類固醇 復健 伸展 離心訓練 golfer elbow','0fefbc','ELBOW02'],
+elbow03:['肘隧道症候群＋居家復健',2,'肘隧道 尺神經壓迫 小指麻 無名指麻 手麻 復健 神經滑動 cubital tunnel ulnar nerve','ae7ffc','ELBOW03'],
+tea01:['人工肘關節置換手術',1,'換肘 TEA 全肘關節置換 類風濕性關節炎 肱骨遠端骨折 肘關節退化 手肘 使用年限 限重','5421dd','TEA01'],
+tea02:['人工肘關節置換術後復健',2,'換肘 TEA 復健 時間表 居家復健 三頭肌 手肘 限重','145bd9','TEA02'],
+ankle01:['腳踝扭傷＋居家復健',2,'翻船 踝關節扭傷 韌帶拉傷 前距腓韌帶 ATFL 腳踝腫 復健 平衡 ankle sprain','1de6b1','ANKLE01'],
+elbow04:['鷹嘴突滑囊炎',1,'手肘滑囊炎 手肘腫一包 手肘積水 抽水 學生肘 痛風 類固醇 olecranon bursitis','f63f15','ELBOW04'],
+ankle02:['慢性踝關節不穩定＋居家復健',2,'腳踝不穩 習慣性扭傷 一直扭到 軟腳 韌帶鬆弛 護踝 韌帶重建 復健 彈力帶 平衡 chronic ankle instability','2c9a38','ANKLE02'],
+ankle03:['阿基里斯腱撕裂',1,'跟腱斷裂 阿基里斯腱斷裂 小腿被踢 啪一聲 踮腳無力 achilles rupture','0a353c','ANKLE03'],
+ankle04:['阿基里斯腱修補術後復健',2,'跟腱手術 阿基里斯腱斷裂 復健 時間表 護靴 踮腳 achilles repair','a98d07','ANKLE04'],
+ankle05:['阿基里斯腱病變＋居家復健',2,'跟腱病變 跟腱炎 阿基里斯腱炎 腳跟後方痛 早上腳跟痛 跑步 踮腳 復健 抗生素 喹諾酮 achilles tendinopathy','df8a7f','ANKLE05'],
+ankle06:['腳踝骨折',1,'踝關節骨折 外踝骨折 內踝骨折 後踝骨折 腳踝斷掉 扭到腳 石膏 護靴 骨板 骨釘 糖尿病 ankle fracture malleolus','0aef1b','ANKLE06'],
+foot01:['足底筋膜炎＋居家復健',2,'腳跟痛 腳底痛 足跟痛 早上第一步 足底筋膜 骨刺 跟骨骨刺 久站 跑步 拉筋 復健 糖尿病 plantar fasciitis heel pain','4b6800','FOOT01'],
+foot02:['拇趾外翻',1,'拇指外翻 大腳趾歪 腳趾凸起 大腳骨 前腳掌痛 高跟鞋 分趾墊 寬楦鞋 痛風 糖尿病 hallux valgus bunion','e45a81','FOOT02'],
+foot03:['扁平足＋居家復健',2,'足弓低 足弓塌陷 腳底扁平 兒童扁平足 柔軟性扁平足 小孩扁平足 足弓鞋墊 短足運動 脛後肌腱 復健 flat foot pes planus posterior tibial tendon','6507a8','FOOT03'],
+foot04:['莫頓氏神經瘤＋居家復健',2,'莫頓神經瘤 摩頓神經瘤 前腳掌痛 腳趾麻 第三趾 第四趾 踩到石頭 蹠骨墊 高跟鞋 復健 糖尿病 類固醇 morton neuroma metatarsalgia','718155','FOOT04'],
+foot05:['第五蹠骨骨折',1,'第五蹠骨基底骨折 瓊斯骨折 Jones 骨折 撕脫性骨折 小趾側痛 腳外側痛 扭到腳 疲勞性骨折 腳掌骨折 戒菸 fifth metatarsal fracture','620e06','FOOT05'],
+neck01:['頸部痠痛＋居家復健',2,'落枕 肩頸痠痛 脖子痛 脖子僵硬 肩頸僵硬 轉頭痛 斜方肌 低頭族 頸圈 收下巴 頸椎運動 復健 neck pain stiff neck','1342d3','NECK01'],
+neck02:['頸椎椎間盤突出＋居家復健',2,'頸椎神經壓迫 頸椎神經根病變 手麻 手臂麻痛 手指麻 頸椎間盤突出 髓核突出 頸椎開刀 MRI 收下巴 復健 cervical disc herniation radiculopathy HIVD','835e26','NECK02'],
+neck03:['頸椎退化性關節炎＋居家復健',2,'頸椎退化 頸椎骨刺 頸椎長骨刺 頸椎關節炎 脖子僵硬 轉頭痛 椎間盤變薄 小面關節 頸圈 戒菸 收下巴 復健 cervical spondylosis','984a2e','NECK03'],
+neck04:['頸椎神經根病變＋居家復健',2,'頸椎神經壓迫 手麻 手指麻 拇指麻 食指麻 中指麻 小指麻 手臂刺痛 C6 C7 C8 頸椎骨刺壓迫神經 收下巴 復健 cervical radiculopathy','a5c862','NECK04'],
+neck05:['頸椎脊髓病變',1,'頸椎狹窄 頸椎管狹窄 脊髓受壓 脊髓壓迫 手不靈活 拿筷子困難 扣鈕扣困難 走路不穩 雙腿僵硬 容易跌倒 推拿 cervical myelopathy stenosis','ae1034','NECK05'],
+hip05:['大轉子疼痛症候群＋居家復健',2,'大轉子滑囊炎 髖部外側痛 屁股外側痛 側睡痛 臀中肌肌腱炎 臀肌肌腱病變 大腿外側痛 橋式 復健 GTPS trochanteric bursitis','ee0c46','HIP05'],
+hip06:['梨狀肌症候群＋居家復健',2,'梨狀肌 屁股痛 臀部痛 腿麻 坐骨神經痛 久坐屁股痛 皮夾 翹腳 深臀症候群 4字伸展 橋式 復健 piriformis syndrome sciatica','fcdbd1','HIP06'],
+hip07:['股骨髖臼夾擠症候群＋居家復健',2,'髖夾擠 髖關節夾擠 鼠蹊部痛 蹲下髖痛 卡痛 髖臼唇 凸輪型 鉗夾型 翹腳 橋式 坐站 復健 FAI femoroacetabular impingement cam pincer labrum','107fce','HIP07'],
+op01:['骨質疏鬆症＋居家復健',2,'骨鬆 骨質流失 骨密度 骨密度檢查 DXA 鈣 維生素D 變矮 駝背 跌倒 防跌 骨折 骨鬆藥 骨鬆針 健保給付 坐站 踮腳 單腳站 復健 osteoporosis bone density','c1a9ee','OP01'],
+op02:['骨密度檢查（DXA）',1,'骨密度 骨質密度 骨鬆檢查 T值 Z值 報告怎麼看 骨量不足 骨質疏鬆 健保給付 人工關節 鋼釘 雙能量X光 DEXA DXA bone density T-score','38e8fd','OP02'],
+op03:['骨質疏鬆症的藥物治療',4,'骨鬆藥 骨鬆針 骨鬆藥物 雙磷酸鹽 福善美 瑞骨卓 骨力強 骨維壯 保骼麗 鈣穩 芬安 骨穩 益穩挺 健保給付 拔牙 植牙 Fosamax Reosteo Aclasta Bonviva Prolia Evista Viviant Forteo Evenity','8946a6','OP03'],
+op04:['鈣質與維生素 D 補充',1,'鈣片 鈣質 補鈣 維他命D 維生素D 骨鬆 營養 牛奶 不喝牛奶 豆腐 豆干 小魚乾 黑芝麻 鮭魚 雞蛋 腎結石 元素鈣 碳酸鈣 calcium vitamin D','d48be7','OP04'],
+op05:['預防跌倒與骨折',1,'防跌 跌倒 預防跌倒 居家安全 夜燈 扶手 防滑 浴室 樓梯 助行器 手杖 視力 撞到頭 抗凝血藥 平衡 單腳站 骨鬆 長輩 老人 fall prevention','0eaea8','OP05'],
+ger02:['肌少症＋居家復健',2,'肌少症 肌肉流失 無力 沒力 走路變慢 小腿圍 手指圈小腿 握力 蛋白質 腎臟病 肌力訓練 坐站 踮腳 靠牆伏地挺身 長輩 老人 復健 sarcopenia','99a4c6','GER02'],
+op06:['脆弱性骨折',1,'骨鬆骨折 輕輕跌倒就骨折 二次骨折 再骨折 變矮 駝背 髖部骨折 壓迫性骨折 手腕骨折 肱骨骨折 骨密度 防跌 戒菸 喝酒 fragility fracture','8d9521','OP06'],
+fx01:['骨折癒合的過程＋如何促進癒合',2,'骨折多久會好 骨折癒合 骨痂 骨頭長不好 不癒合 延遲癒合 骨折吃什麼 骨折飲食 鈣片 蛋白質 抽菸 石膏 石膏太緊 止痛藥 fracture healing nonunion callus','9693e0','FX01'],
+fx02:['鋼板和骨髓內釘的差異',1,'鋼板 骨板 骨髓內釘 髓內釘 鋼釘 骨釘 骨折手術 脛骨骨折 股骨骨折 膝蓋前方痛 踩地 負重 取出鋼板 拿鋼釘 拔釘 plate IM nail intramedullary nail implant removal','39f6a5','FX02'],
+fx03:['傳統鋼板與鎖定式鋼板',1,'鋼板 骨板 鎖定鋼板 互鎖式鋼板 解剖式鋼板 鈦合金鋼板 自費鋼板 健保鋼板 自費 骨折手術 螺釘 骨鬆骨折 locking plate DCP LCP dynamic compression plate anatomical plate','aba072','FX03'],
+fx04:['副木、石膏與護具',1,'石膏 副木 護具 夾板 支架 護腕 玻璃纖維 固定 打石膏 半石膏 石膏照護 石膏太緊 石膏癢 抬高 骨折固定 扭傷 splint cast brace','10df8b','FX04'],
+fx05:['骨折延遲癒合與不癒合',1,'延遲癒合 不癒合 骨頭沒長好 骨頭長不起來 骨頭長得慢 假關節 補骨 植骨 骨折癒合慢 戒菸 delayed union nonunion','556e45','FX05'],
+fx06:['下肢骨折術後何時能踩地？',1,'術後何時能踩地 踩地 負重 不負重 部分負重 腳尖點地 完全負重 助行器 拐杖 體重計 脛骨骨折 脛骨平台骨折 小腿骨折 髖部骨折 走路 NWB TTWB PWB WBAT FWB weight bearing','ffa17f','FX06'],
+sport01:['冰敷還是熱敷？',1,'冰敷 熱敷 冷敷 冰敷與熱敷 冰袋 熱敷墊 扭傷 腫脹 消腫 肌肉緊繃 僵硬 凍傷 燙傷 ice heat pack','9b8844','SPORT01'],
+sport02:['運動傷害 PEACE & LOVE',1,'運動傷害處理 PEACE LOVE RICE PRICE 扭傷 拉傷 韌帶損傷 肌肉拉傷 肌腱 受傷處理 休息 加壓 抬高 冰敷 止痛 復健 重返運動','7c7617','SPORT02'],
+sport03:['肌肉拉傷＋居家復健',2,'肌肉撕裂 拉傷 大腿後側拉傷 腿後肌 膕旁肌 膕繩肌 小腿拉傷 抽筋 瘀青 橋式 踮腳 復健 muscle strain hamstring calf','00c819','SPORT03'],
+sport04:['肌腱炎',1,'肌腱發炎 肌腱病變 肌腱痛 跟腱炎 阿基里斯腱 過度使用 類固醇針 喹諾酮 拉傷 tendinitis tendonitis tendinopathy fluoroquinolone','55972f','SPORT04'],
+sport05:['重返運動的原則',1,'重返運動 回到球場 恢復運動 恢復跑步 受傷後運動 上場 比賽 運動員 籃球 復健 韌帶損傷 return to sport running','4dabc8','SPORT05'],
+sport06:['運動前熱身與運動後收操',1,'熱身 暖身 收操 緩和運動 伸展 拉筋 動態熱身 深蹲 抬膝 小腿伸展 大腿前側伸展 運動前 運動後 痠痛 warm up cool down stretching','d7bbed','SPORT06'],
+knee07:['膝內側痛（鵝掌肌發炎）＋居家運動',2,'鵝掌肌 鵝足 鵝足肌腱炎 鵝掌肌腱炎 鵝足滑囊炎 膝蓋內側痛 膝內側 滑囊炎 跑步 上下樓梯 pes anserine bursitis','30f70e','KNEE07'],
+knee08:['髂脛束症候群（跑者膝）＋居家運動',2,'跑者膝 膝蓋外側痛 膝外側 髂脛束 跑步膝蓋痛 下坡 臀肌 蚌殼式 IT band ITBS iliotibial','71d8dc','KNEE08'],
+pji01:['人工關節感染（PJI）＋檢查與治療',2,'人工髖關節感染 人工膝關節感染 換膝感染 換髖感染 傷口流膿 傷口紅腫 發燒 生物膜 清創 翻修 抗生素 預防 PJI DAIR infection','79254f','PJI01'],
+rev01:['人工關節翻修手術',1,'人工關節翻修 重做 再次手術 換第二次 人工關節鬆動 墊片磨損 骨缺損 長柄 人工膝關節 人工髖關節 脫臼 感染 恢復時間 revision arthroplasty','6c5fb8','REV01'],
+tka07:['全人工膝關節的限制程度',1,'人工膝關節種類 型號 CR PS CCK RHK 後十字韌帶 保留型 後穩定型 限制型 鉸鏈型 換膝 膝蓋不穩 翻修 constraint hinge TKA','898141','TKA07'],
+tka08:['機器人輔助人工膝關節手術',1,'機械手臂 機器手臂 達文西 換膝 人工膝關節 手持式機器人 導航 robot robotic TKA 膝蓋','c20cf7','TKA08'],
+arth01:['痛風性關節炎',2,'痛風 gout 尿酸 高尿酸 普林 嘌呤 飲食 大腳趾 腳痛 關節紅腫 降尿酸藥 秋水仙素','366543','ARTH01'],
+arth02:['假性痛風',1,'焦磷酸鈣 CPPD pseudogout 結晶性關節炎 軟骨鈣化 半月板鈣化 膝蓋腫痛 手腕腫痛 痛風','7ac86b','ARTH02'],
+arth03:['類風濕性關節炎',2,'類風濕 RA rheumatoid 自體免疫 晨僵 手指僵硬 手指腫痛 手腕腫痛 退化性關節炎 OA 比較 生物製劑 風濕免疫科','3ebd82','ARTH03'],
+inf01:['化膿性關節炎',1,'感染性關節炎 細菌性關節炎 關節感染 septic arthritis 關節積膿 關節紅腫 發燒 膝蓋腫痛 清創 抗生素','c35ba3','INF01'],
+inf02:['骨髓炎',1,'骨頭感染 骨感染 osteomyelitis 慢性骨髓炎 糖尿病足 傷口流膿 傷口不癒合 開放性骨折 死骨 清創 抗生素','bba6c5','INF02'],
+foot06:['糖尿病足',1,'糖尿病足感染 糖尿病 足潰瘍 腳麻 腳上傷口 傷口不癒合 截肢 壞疽 腳趾發黑 夏柯氏足 Charcot 腳紅腫 diabetic foot ulcer 足部照護','fdcbd8','FOOT06'],
+inf03:['蜂窩性組織炎',1,'蜂窩組織炎 cellulitis 皮膚感染 軟組織感染 小腿紅腫 腳紅腫 皮膚發燙 香港腳 蚊蟲咬傷 丹毒 海水 魚刺傷 創傷弧菌 海洋弧菌 抗生素','13116c','INF03'],
+inj01:['PRP 注射治療',1,'自體血小板血漿 高濃度血小板血漿 血小板 增生 打PRP 膝蓋退化 網球肘 肌腱病變 注射 自費 platelet rich plasma','281b76','INJ01'],
+inj02:['膝關節玻尿酸注射',2,'玻尿酸 透明質酸 關節潤滑液 打玻尿酸 膝蓋退化 健保 健保給付 自費 一針型 三針型 五針型 hyaluronic acid 膝蓋注射','4ccd26','INJ02'],
+inj03:['局部類固醇注射',1,'類固醇 打針 關節注射 皮質類固醇 steroid cortisone 消炎針 美國仙丹 五十肩 板機指 媽媽手 滑囊炎','6f8e56','INJ03'],
+inj04:['膝關節注射怎麼選？',1,'PRP 玻尿酸 類固醇 比較 差別 膝蓋打針 膝蓋退化 注射比較 HA steroid','8e5708','INJ04'],
+inj05:['高濃度葡萄糖增生療法',1,'增生療法 葡萄糖注射 打葡萄糖 增生注射 prolotherapy dextrose 網球肘 足底筋膜炎 慢性肌腱炎','870339','INJ05'],
+inj06:['超音波導引注射',1,'超音波注射 超音波打針 導引注射 ultrasound guided injection 抽積液 滑囊炎 媽媽手 板機指 髖關節 網球肘 足底筋膜炎 腕隧道 鈣化 囊腫','01114f','INJ06'],
+ped01:['兒童生長痛',1,'生長痛 小孩腿痛 半夜腿痛 夜間腿痛 小腿痛 成長痛 growing pains','97bc4d','PED01'],
+ped02:['兒童 O 型腿與 X 型腿',1,'O型腿 X型腿 膝內翻 膝外翻 小孩腿彎 腿型 弓形腿 bow legs knock knees 佝僂症 Blount','a3d804','PED02'],
+ped03:['牽拉肘',1,'橈骨頭半脫位 保母肘 脫臼 小孩手不能動 不肯用手 拉手 手肘脫臼 nursemaid elbow pulled elbow','83d21f','PED03'],
+ped04:['青少年脊椎側彎',2,'脊椎側彎 脊柱側彎 高低肩 背架 柯布角 駝背 scoliosis Cobb','fa8b4b','PED04'],
+tumor01:['骨腫瘤就是骨癌嗎？',1,'骨腫瘤 骨癌 良性骨腫瘤 惡性骨腫瘤 骨轉移 骨肉瘤 切片 bone tumor cancer','568b84','TUMOR01'],
+tumor02:['骨癌的早期症狀與警訊',1,'骨癌 骨肉瘤 惡性腫瘤 夜間痛 腫塊 硬塊 生長痛 病理性骨折 症狀 推拿 osteosarcoma bone cancer','f9cb0d','TUMOR02'],
+tumor03:['骨腫瘤需要做哪些檢查？',1,'骨腫瘤 檢查 X光 磁振造影 MRI 核磁共振 骨掃描 胸部電腦斷層 CT 肺轉移 切片 病理 骨癌 biopsy bone scan','c9b154','TUMOR03'],
+tumor04:['認識軟組織腫瘤',1,'軟組織腫瘤 腫塊 硬塊 脂肪瘤 肉瘤 良性 惡性 超音波 MRI 切片 soft tissue tumor sarcoma lipoma','b1cd94','TUMOR04'],
+tumor05:['脂肪瘤',1,'脂肪瘤 Lipoma 腫塊 軟塊 非典型脂肪瘤 脂肪肉瘤 肉瘤 良性腫瘤 atypical lipomatous tumor liposarcoma 皮下','66714f','TUMOR05'],
+tumor06:['腱鞘巨細胞瘤',1,'腱鞘巨細胞瘤 TGCT 色素沉著絨毛結節性滑膜炎 PVNS GCTTS 手指硬塊 膝關節腫脹 腫塊 良性腫瘤 tenosynovial giant cell tumor','e39e5a','TUMOR06'],
+tumor07:['神經鞘瘤',1,'神經鞘瘤 許旺細胞瘤 Schwannoma 觸電 麻 腫塊 神經腫瘤 良性腫瘤','15bba2','TUMOR07'],
+tumor08:['類纖維瘤',1,'類纖維瘤 硬纖維瘤 韌帶樣瘤 侵襲性纖維瘤 Desmoid tumor fibromatosis 腹壁 腫塊','2f3c1b','TUMOR08'],
+tumor09:['骨軟骨瘤',1,'骨軟骨瘤 外生骨疣 Osteochondroma exostosis 膝蓋硬塊 遺傳性多發性骨軟骨瘤 良性骨腫瘤 軟骨肉瘤','1e4476','TUMOR09'],
+tumor10:['內生軟骨瘤',1,'內生軟骨瘤 Enchondroma 手指骨腫瘤 Ollier Maffucci 良性骨腫瘤 軟骨肉瘤 病理性骨折','e16ca2','TUMOR10'],
+tumor11:['骨樣骨瘤',1,'骨樣骨瘤 類骨瘤 Osteoid osteoma 夜間痛 射頻燒灼 RFA 大腿骨 脛骨 良性骨腫瘤','e12d22','TUMOR11'],
+tumor12:['單純性骨囊腫',1,'單純性骨囊腫 骨囊腫 Simple bone cyst Unicameral UBC 兒童 病理性骨折 上臂骨','e234f9','TUMOR12'],
+tumor13:['動脈瘤性骨囊腫',1,'動脈瘤性骨囊腫 骨囊腫 Aneurysmal bone cyst ABC 兒童 硬化劑 病理性骨折','f79e11','TUMOR13'],
+tumor14:['骨巨細胞瘤',1,'骨巨細胞瘤 巨細胞瘤 Giant cell tumor of bone GCTB GCT 膝蓋痛 骨水泥 腫瘤型人工關節 肺轉移','3ed693','TUMOR14'],
+tumor15:['骨肉瘤',1,'骨肉瘤 Osteosarcoma 骨癌 惡性骨腫瘤 化療 保肢手術 冷凍重建 液態氮 截肢 肺轉移 存活率','6b28e9','TUMOR15'],
+tumor16:['軟骨肉瘤',1,'軟骨肉瘤 Chondrosarcoma 骨癌 惡性骨腫瘤 骨盆 冷凍重建 液態氮 肺轉移','bc8ecf','TUMOR16'],
+tumor17:['尤文氏肉瘤',1,'尤文氏肉瘤 伊文氏肉瘤 Ewing sarcoma 骨癌 惡性骨腫瘤 化療 放療 骨盆 肋骨 冷凍重建','fcb1a6','TUMOR17'],
+tumor18:['良性骨腫瘤刮除後的輔助冷凍治療',1,'冷凍治療 冷凍手術 液態氮 刮除 補骨 骨水泥 骨巨細胞瘤 動脈瘤性骨囊腫 cryotherapy cryosurgery curettage','2cb100','TUMOR18'],
+tumor19:['骨腫瘤的自體骨冷凍生物性重建',1,'冷凍重建 液態氮 自體骨 生物性重建 保肢手術 骨肉瘤 軟骨肉瘤 尤文氏肉瘤 游離式 帶蒂式 frozen autograft pedicle free freezing','4aca85','TUMOR19'],
+tumor20:['惡性骨腫瘤切除後的骨骼重建',1,'骨骼重建 自體骨 異體骨 捐贈骨 腫瘤型人工關節 複合式 APC 保肢手術 骨肉瘤 allograft autograft endoprosthesis','cdfc0f','TUMOR20'],
+tumor21:['腫瘤型人工關節置換手術',1,'腫瘤型人工關節 保肢手術 骨肉瘤 骨轉移 旋轉鉸鏈 金屬骨段 APC megaprosthesis endoprosthesis','b2db43','TUMOR21']};
+// 2026-12-26 統一編碼前的舊代號；已印出的 QR code 仍會用到，請勿刪除
+const OLD={ARTH04:'inf01',ARTH05:'inf02',k01:'knee01',k02:'knee02',k03:'knee05',k04:'knee06',k05:'knee04',k02r:'knee03',k02s:'knee02',k01s:'tka01',k01m:'tka02',k01t:'tka03',k01r:'tka04',k01v:'tka05',hip03r:'hip04',walk:'ger01'};
+// 分類：[代號, 名稱, 單張代號]；同一份可放在多個分類，有單張的分類才會出現
+const G=[
+['neck','頸椎',['neck01','neck02','neck03','neck04','neck05']],['back','腰椎',['back01','back02','back03','back04','back05','ped04']],['shoulder','肩部',['shoulder01','shoulder02','shoulder03','shoulder04','shoulder05','shoulder06','shoulder07','shoulder08','shoulder09','shoulder10','tsa01','tsa02']],['elbow','手肘',['elbow01','elbow02','elbow03','tea01','tea02','elbow04','ped03']],['wrist','手腕',['wrist01','wrist02','wrist03','wrist04','wrist05']],['hand','手部',['hand01','hand02','hand03','hand04','hand05','hand06','hand07','arth03','tumor06','tumor10']],
+['hip','髖部',['hip01','hip02','hip03','hip04','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08','tha09','tha10','tha11','hip05','hip06','hip07']],['knee','膝部',['knee01','knee02','knee05','knee06','knee04','knee03','knee07','knee08','inj02','inj04']],['ankle','腳踝',['ankle01','ankle02','ankle03','ankle04','ankle05','ankle06']],['foot','足部',['foot01','foot02','foot03','foot04','foot05','foot06']],
+['joint','人工關節',['tka01','tka02','tka03','tka04','tka05','tka06','tka07','tka08','tha01','tha02','tha03','tha04','tha05','tha06','tha07','tha08','tha09','tha10','tha11','tsa01','tsa02','tea01','tea02','pji01','rev01','tumor21']],['fracture','骨折照護',['hip03','hip04','shoulder08','shoulder09','wrist04','hand05','hand06','hand07','back05','ankle06','foot05','op06','fx01','fx02','fx03','fx04','fx05','fx06','inf02']],['tumor','骨骼肌肉腫瘤',['tumor01','tumor02','tumor03','tumor04','tumor05','tumor06','tumor07','tumor08','tumor09','tumor10','tumor11','tumor12','tumor13','tumor14','tumor15','tumor16','tumor17','tumor18','tumor19','tumor20','tumor21']],['bone','骨質疏鬆',['op01','op02','op03','op04','op05','op06']],['sport','運動傷害',['elbow01','elbow02','ankle01','ankle02','ankle03','ankle04','ankle05','foot01','foot05','hip07','sport01','sport02','sport03','sport04','sport05','sport06','knee07','knee08']],['inject','注射治療',['inj01','inj02','inj03','inj04','inj05','inj06']],['arthritis','常見關節疾病',['arth01','arth02','arth03','inf01']],['infection','肌肉骨骼感染',['inf01','inf02','inf03','pji01','foot06']],['imaging','影像檢查',['op02']],['senior','高齡骨科',['ger01','op01','op04','op05','ger02','op06']],['child','兒童骨科',['foot03','ped01','ped02','ped03','ped04','tumor12','tumor13']]].filter(g=>g[2].length);
+// 依圖上編碼排序；人工膝關節排在人工髖關節前面
+const K=c=>T[c][4].replace('TKA','T0');G.forEach(g=>g[2].sort((a,b)=>K(a)<K(b)?-1:1));
+const $=i=>document.getElementById(i);let from='',find='';
+const SITE='https://orthodrwcc.github.io/',isSite=location.hostname=='orthodrwcc.github.io';
+// QR code 指向病人網站；#THA05 是整份單張，#THA05-2 會直接捲到第 2 張
+const hasQ=()=>!isSite&&typeof qrcode=='function';
+function qr(h){const q=qrcode(0,'M');q.addData(SITE+'#'+h.replace(/^[^-]+/,c=>T[c][4]));q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+4} ${r+4}h1v1h-1z`;return`<svg viewBox="0 0 ${n+8} ${n+8}" role="img" aria-label="QR code" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+function big(h){const[c,n]=h.split('-'),e=T[c];$('qt').textContent=e[0]+(n&&e[1]>1?`（第 ${n} 張）`:'');$('qb').innerHTML=qr(h);$('q').showModal()}
+const ver=c=>isSite?'?v='+T[c][3]:'';
+const rows=l=>`<div class="list">${l.map(c=>`<div class="li"><a class="row" href="#${T[c][4]}"><img src="img/${c}-t.jpg${ver(c)}" alt="" loading="lazy"><span><b>${T[c][0]}</b><span>${T[c][4]}・${T[c][1]} 張圖</span></span></a>${hasQ()?`<button data-q="${c}" aria-label="${T[c][0]} QR code">QR code</button>`:''}</div>`).join('')}</div>`;
+const tiles=()=>`<div class="tiles">${G.map(([k,n,l])=>`<a class="tile" href="#${k}"><b>${n}</b><i>${l.length} 份</i><span>${l.map(c=>T[c][0].replace(/（.*/,'')).join('、')}</span></a>`).join('')}</div>`;
+// 搜尋：每個詞都要出現在標題、別稱或分類名稱
+function hits(){const w=find.toLowerCase().split(/\s+/).filter(Boolean),l=Object.keys(T).filter(c=>{const t=(T[c][4]+' '+T[c][0]+' '+T[c][2]+' '+G.filter(g=>g[2].includes(c)).map(g=>g[1])).toLowerCase();return w.every(x=>t.includes(x))}).sort((a,b)=>K(a)<K(b)?-1:1);$('r').innerHTML=!w.length?tiles():l.length?rows(l):'<p class="hint">找不到相關單張，請換個說法，或清空後從部位選擇。</p>'}
+function show(){const[h0,at]=location.hash.slice(1).split('-'),h=OLD[h0]||Object.keys(T).find(c=>T[c][4]==h0)||h0,e=Object.hasOwn(T,h)&&T[h],g=G.find(x=>x[0]==h),Q=hasQ(),M=$('m');
+if(e){if(isSite&&h0!=e[4])history.replaceState(null,'','#'+e[4]+(at?'-'+at:''));const p=G.find(x=>x[0]==from&&x[2].includes(h))||G.find(x=>x[2].includes(h)),o=p?p[2].filter(c=>c!=h):[];$('ti').textContent=e[0];
+// 病人網站只顯示掃描的那份單張（網址有 -2 就只顯示第 2 張），不放返回、其他單張等連結；圖鑑維持完整
+const one=isSite&&at>=1&&at<=e[1]?+at:0;
+M.innerHTML=(isSite?'':`<a class="back" href="#${p?p[0]:'all'}">‹ 返回${p?p[1]:'部位選單'}</a>`)+`<p class="hint">${e[1]>1&&!one?`共 ${e[1]} 張，請往下滑。`:''}點圖片可以放大。</p>`+Array.from({length:e[1]},(_,i)=>{if(one&&one!=i+1)return'';const q=h+(e[1]>1?'-'+(i+1):'');return`<div class="fig${Q?' q':''}" id="f${i+1}"><button class="pic" data-n="${i+1}"><img src="img/${h}-${i+1}.jpg${ver(h)}" ${i&&!one?'loading="lazy"':''} alt="${e[0]}，第 ${i+1} 張圖，點選可放大"></button>${Q?`<button class="qb" data-q="${q}">${qr(q)}手機掃描看這張<br>點一下可放大</button>`:''}</div>`}).join('')+(isSite?'':(o.length?`<h2>${p[1]}的其他單張</h2>`+rows(o):'')+'<p style="margin-top:22px"><a class="btn" href="#all">選其他部位</a></p>')}
+else if(g){from=g[0];$('ti').textContent=g[1]+'衛教';M.innerHTML=`<nav class="chips" aria-label="部位與系列"><a href="#all">全部部位</a>${G.map(x=>`<a href="#${x[0]}" ${x==g?'aria-current="page"':''}>${x[1]}</a>`).join('')}</nav>`+rows(g[2]);const c=M.querySelector('[aria-current]');c.parentNode.scrollLeft=c.offsetLeft-90}
+else{from='';$('ti').textContent='骨科衛教圖鑑';M.innerHTML='<input id="s" type="search" placeholder="搜尋，例如：膝蓋痛、復健" aria-label="搜尋衛教單張" autocomplete="off"><div id="r"></div>';$('s').value=find;$('s').oninput=()=>{find=$('s').value;hits()};hits()}
+scrollTo(0,0);if(e&&at>1)$('f'+at)?.scrollIntoView()}
+addEventListener('hashchange',show);
+$('m').onclick=v=>{const k=v.target.closest('[data-q]');if(k)return big(k.dataset.q);const b=v.target.closest('.pic');if(!b)return;const s=b.firstChild;$('zi').src=s.src;$('zi').alt=s.alt;$('z').showModal();$('z').firstElementChild.scrollTo(0,0)};
+$('zx').onclick=()=>$('z').close();$('qx').onclick=()=>$('q').close();show();
+// 手機會暫存舊頁面約 10 分鐘：開啟或切回頁面時向網站要最新版，內容不同就重新載入（一分鐘內只重載一次）
+if(isSite){const me=document.currentScript.textContent,ck=async()=>{try{const r=await fetch(location.pathname,{cache:'reload'});if(!r.ok||(await r.text()).includes(me))return;const k='rl',n=Date.now();if(n-(sessionStorage.getItem(k)||0)<6e4)return;sessionStorage.setItem(k,n);location.reload()}catch{}};ck();document.addEventListener('visibilitychange',()=>document.hidden||ck())}
+if(!isSite){const t=document.createElement('script');t.src='qrcode.js';t.onload=show;document.head.append(t)}
+}</script></body></html>
