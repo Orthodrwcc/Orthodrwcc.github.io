@@ -26,6 +26,12 @@ main{padding:16px 16px 28px}a,button{font:inherit;color:inherit}:focus-visible{o
 #q{width:min(420px,calc(100vw - 24px));height:fit-content;margin:auto;padding:20px;border-radius:12px;color:#103152;text-align:center}#q::backdrop{background:#0009}#q p{font-size:18px}#q button{position:static}#q #qb{width:100%;height:auto;max-width:320px;margin:8px auto}
 footer{padding:18px 16px 40px;border-top:1px solid var(--line);font-size:16px;color:var(--dim)}footer b{color:light-dark(#ac3f24,#ffab93)}
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#fff}dialog div{width:100%;height:100%;overflow:auto}dialog img{display:block;width:max(780px,100%);height:auto}dialog button{position:fixed;right:12px;bottom:max(16px,env(safe-area-inset-bottom));z-index:1}
+/* 首頁人形圖：點部位進入該部位的單張 */
+.home{display:grid;gap:8px 40px}.man{display:block;width:100%;max-width:400px;margin:auto;user-select:none;-webkit-user-select:none}.man .bd{fill:var(--soft);stroke:var(--line);stroke-width:1.5}.man .ln{fill:none;stroke-linecap:round}.man .bd .ln{stroke:var(--line)}
+.hs{cursor:pointer;fill:light-dark(#8fbcc0,#3f7278);outline:0;-webkit-tap-highlight-color:transparent}.hs .ln{stroke:light-dark(#8fbcc0,#3f7278)}.hs .vt{stroke:var(--bg);stroke-width:4;stroke-linecap:round;fill:none}.hs .ht{fill:transparent}.hs text{fill:var(--ink);font-size:22px;font-weight:700}
+.hs:is(:hover,:focus-visible,:active){fill:#d9930d}.hs:is(:hover,:focus-visible,:active) .ln{stroke:#d9930d}.hs:is(:hover,:focus-visible) text{text-decoration:underline;text-decoration-color:#d9930d;text-decoration-thickness:4px;text-underline-offset:5px}
+@media(max-width:480px){.tile b,.tile i{display:block;float:none}.tile i{line-height:1.5}}
+.home h2{margin:4px 0 10px}@media(min-width:760px){.home{grid-template-columns:400px minmax(0,1fr);align-items:start}}
 </style></head><body>
 <header><div><h1 id="ti">骨科衛教圖鑑</h1><p>骨科醫師王建捷</p></div></header>
 <main id="m"></main>
@@ -203,7 +209,14 @@ function qr(h){const q=qrcode(0,'M');q.addData(SITE+'#'+h.replace(/^[^-]+/,c=>T[
 function big(h){const[c,n]=h.split('-'),e=T[c];$('qt').textContent=e[0]+(n&&e[1]>1?`（第 ${n} 張）`:'');$('qb').innerHTML=qr(h);$('q').showModal()}
 const ver=c=>isSite?'?v='+T[c][3]:'';
 const rows=l=>`<div class="list">${l.map(c=>`<div class="li"><a class="row" href="#${T[c][4]}"><img src="img/${c}-t.jpg${ver(c)}" alt="" loading="lazy"><span><b>${T[c][0]}</b><span>${T[c][4]}・${T[c][1]} 張圖</span></span></a>${hasQ()?`<button data-q="${c}" aria-label="${T[c][0]} QR code">QR code</button>`:''}</div>`).join('')}</div>`;
-const tiles=()=>`<div class="tiles">${G.map(([k,n,l])=>`<a class="tile" href="#${k}"><b>${n}</b><i>${l.length} 份</i><span>${l.map(c=>T[c][0].replace(/（.*/,'')).join('、')}</span></a>`).join('')}</div>`;
+const PART=new Set('neck back shoulder elbow wrist hand hip knee ankle foot'.split(' '));
+// 人形圖上的部位是 G 的前 10 類；其餘為主題系列，列在旁邊
+function man(){const J=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`,M=(x,y,r)=>J(x,y,r)+J(420-x,y,r),mir=s=>`${s}<g transform="translate(420 0) scale(-1 1)">${s}</g>`;
+const body=`<ellipse cx="210" cy="42" rx="25" ry="32"/><path d="M172 104Q210 92 248 104L244 152Q240 186 210 190Q180 186 176 152Z"/><path d="M183 250Q210 257 237 250L247 280Q238 300 218 302L210 294L202 302Q182 300 173 280Z"/>`+mir(`<path class="ln" stroke-width="20" d="M147 131L117 165"/><path class="ln" stroke-width="16" d="M93 192L70 219"/><path class="ln" stroke-width="29" d="M187 336L184 404"/><path class="ln" stroke-width="21" d="M181 455L180 520"/>`);
+const hand=`<path class="ln" stroke-width="15" d="M48 246L41 255"/><path class="ln" stroke-width="5" d="M34 254L22 268M39 260L29 277M45 262L38 280M51 258L48 274M40 246L26 247"/>`,foot=`<path d="M171 551Q162 572 154 584Q154 594 168 593L184 591Q189 580 189 551Z"/>`;
+const H={neck:['<rect x="198" y="73" width="24" height="24" rx="7"/>',231,90],back:['<path d="M185 194Q210 201 235 194L233 244Q210 251 187 244Z"/><path class="vt" d="M203 206h14M203 217h14M203 228h14M203 239h14"/>',246,226],shoulder:[M(161,115,14),140,108,1],elbow:[M(105,179,11),88,170,1],wrist:[M(59,233,8),46,224,1],hand:[mir(hand),26,304,2],hip:[M(188,312,14),251,320],knee:[M(183,430,14),256,437],ankle:[M(180,536,9),256,542],foot:[mir(foot),274,590]};
+return`<svg class="man" viewBox="0 0 420 610" role="group" aria-label="人形圖，請點選部位"><g class="bd">${body}</g>${G.filter(g=>H[g[0]]).map(([k,n,l])=>{const[s,x,y,a]=H[k];return`<a class="hs" href="#${k}" aria-label="${n}，${l.length} 份單張"><rect class="ht" x="${a==1?x-54:a==2?x-27:x-10}" y="${y-30}" width="64" height="46"/>${s}<text x="${x}" y="${y}" text-anchor="${a==1?'end':a==2?'middle':'start'}">${n}</text></a>`}).join('')}</svg>`}
+const tiles=()=>`<div class="home"><div><h2>點選部位</h2>${man()}</div><div><h2>主題系列</h2><div class="tiles">${G.filter(g=>!PART.has(g[0])).map(([k,n,l])=>`<a class="tile" href="#${k}"><b>${n}</b><i>${l.length} 份</i><span>${l.map(c=>T[c][0].replace(/（.*/,'')).join('、')}</span></a>`).join('')}</div></div></div>`;
 // 搜尋：每個詞都要出現在標題、別稱或分類名稱
 function hits(){const w=find.toLowerCase().split(/\s+/).filter(Boolean),l=Object.keys(T).filter(c=>{const t=(T[c][4]+' '+T[c][0]+' '+T[c][2]+' '+G.filter(g=>g[2].includes(c)).map(g=>g[1])).toLowerCase();return w.every(x=>t.includes(x))}).sort((a,b)=>K(a)<K(b)?-1:1);$('r').innerHTML=!w.length?tiles():l.length?rows(l):'<p class="hint">找不到相關單張，請換個說法，或清空後從部位選擇。</p>'}
 function show(){const[h0,at]=location.hash.slice(1).split('-'),h=OLD[h0]||Object.keys(T).find(c=>T[c][4]==h0)||h0,e=Object.hasOwn(T,h)&&T[h],g=G.find(x=>x[0]==h),Q=hasQ(),M=$('m');
